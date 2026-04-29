@@ -1,0 +1,22 @@
+### 测试根路径端点
+GET http://localhost:8000/
+
+###
+
+### 测试其他可能的端点示例 (如果存在)
+# GET http://localhost:8000/items/
+#
+# ###
+#
+# GET http://localhost:8000/items/1
+#
+# ###
+#
+# POST http://localhost:8000/items/
+# Content-Type: application/json
+#
+# {
+#   "name": "测试项目",
+#   "description": "这是一个测试描述"
+# }
+
