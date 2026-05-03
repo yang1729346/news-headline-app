@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+.venv/
+venv/
+env/
+
+# Sensitive files
+token.txt
+
+# Environment
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# LangGraph
+.langgraph_api/
+checkpoint.db
+
+# Vector stores
+chroma_db_qwen/
+tmp_chroma/
+tmp_chroma2/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

@@ -1,0 +1,460 @@
+<!-- d:\project\app\static\memory-selector.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私厨助手 - 多记忆管理</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            border-right: 1px solid #eee;
+            background: #fafafa;
+            padding: 20px;
+        }
+        
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .memory-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .memory-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .memory-item:hover {
+            background: #f0f8ff;
+            border-color: #4a90e2;
+        }
+        
+        .memory-item.active {
+            background: #e6f3ff;
+            border-color: #4a90e2;
+        }
+        
+        .memory-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .memory-desc {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .create-memory-btn {
+            width: 100%;
+            padding: 12px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .create-memory-btn:hover {
+            background: #357abd;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+        
+        .message {
+            margin: 10px 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background: #e3f2fd;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .assistant-message {
+            background: #f5f5f5;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .message-input:focus {
+            border-color: #4a90e2;
+        }
+        
+        .send-btn {
+            padding: 12px 24px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        .send-btn:hover {
+            background: #357abd;
+        }
+        
+        .new-thread-id {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .current-context {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍳 私厨助手 - 多记忆管理</h1>
+            <p>选择不同的记忆上下文进行对话</p>
+        </div>
+        
+        <div class="content">
+            <div class="sidebar">
+                <h3>记忆列表</h3>
+                <div class="memory-list" id="memoryList">
+                    <!-- 记忆项将动态加载 -->
+                </div>
+                
+                <button class="create-memory-btn" onclick="createNewMemory()">+ 新建记忆</button>
+                
+                <div style="margin-top: 20px;">
+                    <h4>创建新记忆</h4>
+                    <input type="text" id="newMemoryName" placeholder="记忆名称" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                    <input type="text" id="newMemoryDesc" placeholder="描述（可选）" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                    <input type="text" id="newMemoryId" placeholder="ID（可选）" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                    <button onclick="confirmCreateMemory()" style="width: 100%; padding: 10px; background: #2ecc71; color: white; border: none; border-radius: 5px;">创建</button>
+                </div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="current-context" id="currentContext">
+                    请选择一个记忆上下文开始对话
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- 消息将动态加载 -->
+                </div>
+                
+                <div class="input-area">
+                    <div class="input-container">
+                        <input type="text" class="message-input" id="messageInput" placeholder="输入您的消息..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()">发送</button>
+                    </div>
+                    
+                    <div class="new-thread-id">
+                        当前对话ID: <span id="currentThreadId">未选择</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentThreadId = null;
+        let currentMemoryName = null;
+
+        // 页面加载时获取记忆列表
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMemoryList();
+        });
+
+        // 加载记忆列表
+        async function loadMemoryList() {
+            try {
+                const response = await fetch('/api/v1/chat/memory-contexts');
+                const data = await response.json();
+                
+                const memoryList = document.getElementById('memoryList');
+                memoryList.innerHTML = '';
+                
+                data.contexts.forEach(context => {
+                    const div = document.createElement('div');
+                    div.className = 'memory-item';
+                    div.onclick = () => selectMemory(context.id, context.name);
+                    div.innerHTML = `
+                        <div class="memory-name">${context.name}</div>
+                        <div class="memory-desc">${context.description || '无描述'}</div>
+                        <div style="font-size: 10px; color: #999;">${context.created_at}</div>
+                    `;
+                    memoryList.appendChild(div);
+                });
+            } catch (error) {
+                console.error('加载记忆列表失败:', error);
+            }
+        }
+
+        // 选择记忆
+        function selectMemory(threadId, name) {
+            currentThreadId = threadId;
+            currentMemoryName = name;
+            
+            // 更新UI
+            document.querySelectorAll('.memory-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.memory-item').classList.add('active');
+            
+            document.getElementById('currentThreadId').textContent = threadId;
+            document.getElementById('currentContext').innerHTML = `<strong>当前记忆:</strong> ${name}`;
+            
+            // 加载该记忆的对话历史
+            loadChatHistory(threadId);
+        }
+
+        // 加载聊天历史
+        async function loadChatHistory(threadId) {
+            try {
+                const response = await fetch(`/api/v1/chat/messages?thread_id=${encodeURIComponent(threadId)}`);
+                const data = await response.json();
+                
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '';
+                
+                if (data.messages && data.messages.length > 0) {
+                    data.messages.forEach(msg => {
+                        addMessageToChat(msg.role, msg.content);
+                    });
+                } else {
+                    chatMessages.innerHTML = '<div style="color: #999; text-align: center; padding: 20px;">暂无消息记录</div>';
+                }
+                
+                // 滚动到底部
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } catch (error) {
+                console.error('加载聊天历史失败:', error);
+            }
+        }
+
+        // 发送消息
+        async function sendMessage() {
+            if (!currentThreadId) {
+                alert('请先选择一个记忆上下文');
+                return;
+            }
+
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // 添加用户消息到界面
+            addMessageToChat('user', message);
+            input.value = '';
+
+            try {
+                // 发送消息到后端
+                const response = await fetch('/api/v1/chat/stream', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        image_url: null,
+                        thread_id: currentThreadId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                // 处理流式响应
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let assistantMessage = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n');
+                    
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const data = line.slice(6);
+                            if (data !== '[DONE]') {
+                                assistantMessage += data;
+                                // 实时更新助手消息
+                                updateLastAssistantMessage(assistantMessage);
+                            }
+                        }
+                    }
+                }
+
+                // 完成后再次加载历史以确保同步
+                setTimeout(() => loadChatHistory(currentThreadId), 500);
+
+            } catch (error) {
+                console.error('发送消息失败:', error);
+                addMessageToChat('assistant', '发送消息失败: ' + error.message);
+            }
+        }
+
+        // 添加消息到聊天界面
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}-message`;
+            
+            // 处理内容中的换行符
+            const formattedContent = content.replace(/\n/g, '<br>');
+            messageDiv.innerHTML = formattedContent;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // 更新最后一条助手消息
+        function updateLastAssistantMessage(content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messages = chatMessages.getElementsByClassName('assistant-message');
+            
+            if (messages.length > 0) {
+                const lastMessage = messages[messages.length - 1];
+                lastMessage.innerHTML = content.replace(/\n/g, '<br>');
+            } else {
+                // 如果没有助手消息，则添加一条
+                addMessageToChat('assistant', content);
+            }
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // 处理回车键发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // 创建新记忆
+        function createNewMemory() {
+            document.querySelector('.create-memory-btn').scrollIntoView();
+        }
+
+        // 确认创建记忆
+        async function confirmCreateMemory() {
+            const name = document.getElementById('newMemoryName').value.trim();
+            const desc = document.getElementById('newMemoryDesc').value.trim();
+            let id = document.getElementById('newMemoryId').value.trim();
+
+            if (!name) {
+                alert('请输入记忆名称');
+                return;
+            }
+
+            // 如果没有提供ID，生成一个随机ID
+            if (!id) {
+                id = 'mem_' + Date.now();
+            }
+
+            try {
+                const response = await fetch('/api/v1/chat/memory-contexts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `context_id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}&description=${encodeURIComponent(desc)}`
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('记忆创建成功！');
+                    document.getElementById('newMemoryName').value = '';
+                    document.getElementById('newMemoryDesc').value = '';
+                    document.getElementById('newMemoryId').value = '';
+                    
+                    // 重新加载记忆列表
+                    loadMemoryList();
+                } else {
+                    alert('创建记忆失败: ' + data.message);
+                }
+            } catch (error) {
+                console.error('创建记忆失败:', error);
+                alert('创建记忆失败: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

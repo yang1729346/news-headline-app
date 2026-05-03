@@ -1,0 +1,64 @@
+{
+  "data": {
+    "train_size": 700,
+    "test_size": 300,
+    "fraud_rate": "25.86%",
+    "n_raw_features": 37,
+    "n_engineered": 84,
+    "n_encoded": 138
+  },
+  "encoding": {
+    "target_encode_cols": [
+      "auto_model",
+      "insured_hobbies",
+      "insured_occupation",
+      "auto_make"
+    ],
+    "ohe_cols": [
+      "policy_state",
+      "policy_csl",
+      "insured_sex",
+      "insured_education_level",
+      "insured_relationship",
+      "incident_type",
+      "collision_type",
+      "incident_severity",
+      "authorities_contacted",
+      "incident_state",
+      "incident_city",
+      "property_damage",
+      "police_report_available",
+      "severity_type_combo"
+    ],
+    "smoothing": 10.0
+  },
+  "cv_metrics": {
+    "blend_auc": 0.8334983340252717,
+    "blend_f1": 0.5321100917431193,
+    "blend_pr_auc": 0.557226016740382,
+    "prec_top10": 0.5142857142857142,
+    "rec_top10": 0.19889502762430938
+  },
+  "top15_features": {
+    "incident_severity_Major Damage": 0.1231,
+    "insured_hobbies": 0.0874,
+    "auto_model": 0.0376,
+    "severity_type_combo_Major_Damage__Single_Vehicle_Collision": 0.0371,
+    "incident_severity_Minor Damage": 0.0325,
+    "severity_type_combo_Major_Damage__Multi-vehicle_Collision": 0.0301,
+    "is_extreme_hobby": 0.029,
+    "vehicle_claim": 0.0245,
+    "is_high_risk_hobby": 0.0227,
+    "claim_to_csl_ratio": 0.0217,
+    "claim_to_premium_ratio": 0.0214,
+    "total_claim_amount": 0.021,
+    "incident_severity_Total Loss": 0.0189,
+    "property_claim": 0.0173,
+    "claim_over_deductable_x": 0.0165
+  },
+  "prediction_stats": {
+    "fraud_count": 61,
+    "total": 300,
+    "pred_rate": "20.33%"
+  }
+}

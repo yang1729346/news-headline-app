@@ -1,0 +1,74 @@
+这是个很好的问题！下面给你一份**可以直接套用**的简历写法，从项目描述到技术栈全覆盖。
+
+---
+
+## 📄 简历项目栏写法
+
+### 格式一：标准中文简历格式
+
+---
+
+**项目名称：** AI 学习路径规划助手
+
+**项目时间：** 2026.04
+
+**项目描述：**
+基于 DeepSeek 大语言模型开发的个性化学习规划 Web 应用，用户通过填写学习背景、目标、时间等信息，由 AI 自动生成结构化学习路径，并支持 PDF 导出。
+
+**技术栈：**
+Python · Streamlit · DeepSeek API · ReportLab · python-dotenv
+
+**主要工作：**
+- 设计并实现多维度用户信息采集表单，调用 DeepSeek Chat API 生成个性化学习规划
+- 实现流式（Streaming）API 调用方案，解决长文本响应中途断连问题，稳定性提升显著
+- 基于会话状态哈希缓存机制，避免重复 API 调用，降低接口消耗
+- 使用 ReportLab 构建 PDF 生成模块，支持中文字体、封面、页眉页脚及结构化排版
+- 设计暗色系自定义 UI 主题，使用 CSS 变量覆写 Streamlit 默认组件样式
+
+---
+
+### 格式二：英文简历格式（适合外企/互联网）
+
+---
+
+**AI Learning Path Planner** | Python · Streamlit · LLM API · ReportLab | Apr 2026
+
+- Built a personalized learning roadmap generator powered by DeepSeek LLM, collecting user profiles via a multi-field form and returning structured Markdown plans
+- Resolved connection drop issues on long completions by migrating to streaming API, improving reliability
+- Implemented session-state hashing to cache API responses and avoid redundant calls
+- Developed a PDF export module using ReportLab with Chinese font support, cover page, and auto page headers/footers
+- Customized Streamlit UI with dark theme, CSS variable overrides, and responsive layout
+
+---
+
+## 💡 加分的表达技巧
+
+**把你踩过的坑变成亮点**，这是最真实也最能打动面试官的部分：
+
+| 踩的坑 | 简历里怎么写 |
+|--------|-------------|
+| `.env` 路径加载失败 | "配置了基于 `__file__` 的动态路径加载，解决跨目录启动时环境变量读取失败问题" |
+| 长响应 Connection error | "迁移至 Streaming 模式，解决国内网络环境下长连接中断问题" |
+| `.ttc` 字体格式不兼容 | "排查 fpdf2 对 `.ttc` 字体集兼容性问题，最终替换为 ReportLab 方案" |
+
+---
+
+## 🎯 面试时可能被问到的问题
+
+提前准备这几个回答：
+
+**Q：为什么用 Streamlit 而不是 Flask/FastAPI？**
+> 快速原型验证，Streamlit 无需前后端分离，适合 AI 工具类产品 MVP
+
+**Q：Streaming 和普通调用有什么区别？**
+> 普通调用等待完整响应再返回，Streaming 逐 token 流式接收，长文本场景下连接更稳定、用户体验更好
+
+**Q：会话缓存怎么实现的？**
+> 将表单数据序列化为 JSON 字符串做哈希比对，相同输入命中缓存直接复用，不重新调用 API
+
+**Q：这个项目最大的挑战是什么？**
+> 国内网络环境下 DeepSeek API 长响应稳定性问题，通过流式调用 + 指数退避重试机制解决
+
+---
+
+整个项目**独立完成、有真实问题解决过程、有可展示的产品**，这三点在简历里已经非常有竞争力了 💪
